@@ -143,3 +143,28 @@ prompt-only, mt16, control 5) measured deltas `(27, 26, 23, 32, 25)` -
 family across providers; proves the counting dialect, not the weights (R1).
 
 See `field-notes-2026-10.md` for the raw numbers behind these entries.
+
+## Cross-provider check (2026-12-01)
+
+`deepseek/deepseek-v4.1-flash-1017` on **Nous Portal**
+(`https://inference-api.nousresearch.com/v1`, OpenAI dialect, prompt-only,
+`max_tokens` ladder 64 -> 512 -> 2048, two passes) measured deltas
+`(14, 20, 18, 27, 22)` against a control of 5 tokens - 5/5 match with the
+active deepseek signature, identical in both passes.
+
+| pass | control | T1 | T2 | T3 | T4 | T5 |
+|---|---|---|---|---|---|---|
+| 1 | 5 | 14 | 20 | 18 | 27 | 22 |
+| 2 | 5 | 14 | 20 | 18 | 27 | 22 |
+
+No fixed block was added on the way out: raw `prompt_tokens` were 19, 25, 23,
+32, 27, so every raw value is exactly control plus delta (the tokenharbor
+anomaly in `field-notes-2026-11.md` is not present on this route). Same
+tokenizer family across providers; proves the counting dialect, not the
+weights (R1). Requests: 12 (2 passes x (1 control + 5 texts)); the key was
+temporary and is not part of this repo.
+
+A trap worth recording: Nous answers a paid model on a key without balance
+with **HTTP 404** (`{"status":404,"code":"insufficient_credits_for_paid_model"}`),
+not 402. A 404 on a model that is listed by `GET /models` must be read from
+the response body before the model id is blamed.

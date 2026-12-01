@@ -91,6 +91,12 @@ design.
 | `deepseek` | deepseek/deepseek-v4.1-flash-1017, deepseek-v4.1-flash (measured); deepseek/deepseek-v4-pro (inferred: HTTP 402 on this text set) | 14 20 18 27 22 | collector's, 2026-11-16 (`baselines/deepseek.json`) |
 | `anthropic-4.6` | anthropic/claude-sonnet-4.6 (measured); anthropic/claude-opus-4.6 (inferred: not in the 2026-11-16 field notes) | 18 25 20 36 38 | collector's, 2026-11-16, single vikey run (`baselines/anthropic-4.6.json`) |
 
+The `deepseek` row is no longer a single-provider reading: on 2026-12-01
+Nous Portal (OpenAI dialect, control 5) reproduced `14 20 18 27 22` exactly
+on `deepseek/deepseek-v4.1-flash-1017`, twice, with no constant offset between
+raw counts and deltas. Same counting dialect across two independent
+gateways, still no evidence about weights (R1).
+
 The `anthropic-4.6` values come from one vikey run (control 23) and are read
 as deltas, by analogy with the deepseek row in `references/field-notes-2026-11.md`,
 not as raw token counts; that assumption is recorded in the file's
